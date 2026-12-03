@@ -95,8 +95,11 @@ class SequelizeContainer {
         max: dbConfig.max ?? 20, // 利用者数が多い事務所は20に設定する
         // アイドル接続は MySQL の wait_timeout（RDS では 600 秒）で切断される前に pool 側で破棄する。
         // idle + evict が wait_timeout より十分短くなるようにすること
+        // pool に返却された接続が、使われないままこの時間（msec）を超えたら破棄する
         idle: 5000,
+        // idle を超えた接続があるかをチェックする間隔（msec）
         evict: 1000,
+        // pool から接続を取得するまで待つ最大時間（msec）。超えると SequelizeConnectionAcquireTimeoutError になる
         acquire: 10000,
       },
     };
